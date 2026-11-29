@@ -1,6 +1,7 @@
-const V='tor-20261121-01',SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
+const V='Toronto-20261129-02';const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='tor-media').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('Toronto-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
- if(u.origin===location.origin){e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(V).then(ch=>ch.put(r,c));return x}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))));return}
- if(/tile\.openstreetmap\.org|upload\.wikimedia\.org/.test(u.host)){e.respondWith(caches.open('tor-media').then(async c=>{const m=await c.match(r);if(m)return m;try{const x=await fetch(r);if(x.ok||x.type==='opaque'){c.put(r,x.clone());c.keys().then(k=>{if(k.length>900)c.delete(k[0])})}return x}catch(er){return m||Response.error()}}))}});
+ if(u.origin===location.origin){e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(x=>{const c=x.clone();caches.open(V).then(ca=>ca.put(r,c));return x}).catch(()=>caches.match('./index.html'))));return}
+ e.respondWith(fetch(r).then(x=>{if(x.ok&&/tile|basemaps|wikimedia|wikipedia/.test(u.host)){const c=x.clone();caches.open(V+'-ext').then(ca=>ca.put(r,c))}return x}).catch(()=>caches.match(r)))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow('./'))});

@@ -1,0 +1,37 @@
+{
+ "id": "/Toronto",
+ "name": "טורונטו, קנדה – מידע למטייל",
+ "short_name": "טורונטו",
+ "description": "טורונטו, קנדה – מידע למטייל",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "lang": "he",
+ "dir": "rtl",
+ "theme_color": "#1d4ed8",
+ "background_color": "#fff8ec",
+ "categories": [
+  "travel"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
